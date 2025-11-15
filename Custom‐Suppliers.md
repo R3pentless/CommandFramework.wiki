@@ -181,8 +181,3 @@ public class KitCommand {
     }
 }
 ```
-
-## Next Steps
-
-- [Contextual Suppliers](Contextual-Suppliers) - Advanced context usage
-- [API Reference](API-Suppliers) - Full API documentation
