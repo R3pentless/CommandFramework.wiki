@@ -1,5 +1,5 @@
 # CommandFramework  
-[![Build](https://img.shields.io/github/actions/workflow/status/R3pentless/CommandFramework/gradle.yml?branch=main)](https://github.com/R3pentless/CommandFramework/actions)  
+(https://github.com/R3pentless/CommandFramework/actions)  
 [![Release](https://img.shields.io/github/v/release/R3pentless/CommandFramework)](https://github.com/R3pentless/CommandFramework/releases)  
 [![License](https://img.shields.io/github/license/R3pentless/CommandFramework)](LICENSE)  
 [![Issues](https://img.shields.io/github/issues/R3pentless/CommandFramework)](https://github.com/R3pentless/CommandFramework/issues)  
