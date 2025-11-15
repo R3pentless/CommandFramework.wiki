@@ -1,69 +1,257 @@
-# CommandFramework Wiki
+<html><head></head><body><h1>CommandFramework</h1>
+<p>Simple annotation-based command system for Minecraft 1.18.2 plugins.</p>
+<h2>Installation</h2>
+<pre><code class="language-kotlin">repositories {
+    maven("https://jitpack.io")
+}
 
-Welcome to the CommandFramework documentation! This is a powerful, annotation-based command system for Minecraft 1.18.2 plugins.
+dependencies {
+    implementation("com.github.R3pentless:commandframework:1.0.0")
+}
 
-## 🚀 Quick Links
+tasks.shadowJar {
+    relocate("pl.inh.commandframework", "yourpackage.libs.commandframework")
+}
+</code></pre>
+<h2>Quick Start</h2>
+<p><strong>1. Initialize in your plugin:</strong></p>
+<pre><code class="language-java">public class MyPlugin extends JavaPlugin {
+    @Override
+    public void onEnable() {
+        CommandFramework framework = new CommandFramework(this);
+        framework.register(new TestCommand());
+    }
+}
+</code></pre>
+<p><strong>2. Create a command:</strong></p>
+<pre><code class="language-java">@Command(name = "test", permission = "plugin.test")
+public class TestCommand {
+    
+    @Default
+    public void execute(Player player) {
+        player.sendMessage("Hello!");
+    }
+    
+    @SubCommand("give")
+    public void give(Player sender,
+                     @Arg("player") Player target,
+                     @Arg("item") Material item,
+                     @Arg("amount") @Range(min=1, max=64) int amount) {
+        
+        target.getInventory().addItem(new ItemStack(item, amount));
+        sender.sendMessage("§aGave " + amount + "x " + item);
+    }
+}
+</code></pre>
+<p><strong>3. That's it!</strong></p>
+<ul>
+<li>✅ No plugin.yml needed</li>
+<li>✅ Auto tab-completion</li>
+<li>✅ Type-safe arguments</li>
+<li>✅ Built-in validation</li>
+</ul>
+<h2>Features</h2>
 
-- [Installation](Installation)
-- [Quick Start](Quick-Start)
-- [Basic Example](Basic-Example)
-- [API Reference](API-Reference)
+Feature | Example
+-- | --
+Subcommands | @SubCommand("help")
+Permissions | @Permission("plugin.admin")
+Cooldowns | @Cooldown(seconds = 5)
+Optional args | @Arg("player") @Optional Player target
+Range validation | @Range(min = 1, max = 100)
+Aliases | aliases = {"eco", "money"}
 
-## ✨ Features
 
-- **Annotation-based** - Simple and clean command definitions
-- **Auto tab-completion** - Smart suggestions with built-in suppliers
-- **No plugin.yml** - Commands register dynamically
-- **Type-safe parsing** - Automatic argument conversion
-- **Permission system** - Per-command and per-subcommand permissions
-- **Cooldown support** - Built-in cooldown management
-- **Validation** - Range checks and optional arguments
-- **Extensible** - Custom parsers and suppliers
+<h2>Custom Tab Suppliers</h2>
+<pre><code class="language-java">framework.getSupplierRegistry().register("kits", context -&gt; 
+    kitManager.getAllKits().stream()
+        .map(Kit::getName)
+        .toList()
+);
 
-## 📚 Table of Contents
+// Use in command:
+@Arg("kit") @Tab("kits") String kitName
+</code></pre>
+<h2>Custom Parsers</h2>
+<pre><code class="language-java">framework.getParserRegistry().register(CustomType.class, (sender, input) -&gt; {
+    // Parse input and return CustomType
+    return new CustomType(input);
+});
+</code></pre>
+<h2>Examples</h2>
+<p>See <a href="https://claude.ai/chat/Examples">Examples</a> page for complete working examples.</p>
+<h2>Support</h2>
+<ul>
+<li><strong>Issues</strong>: <a href="https://github.com/R3pentless/commandframework/issues">GitHub Issues</a></li>
+<li><strong>Source</strong>: <a href="https://github.com/R3pentless/commandframework">GitHub</a></li>
+</ul></body></html># CommandFramework
 
-### Getting Started
-- [Installation](Installation) - Add CommandFramework to your project
-- [Quick Start](Quick-Start) - Your first command in 5 minutes
-- [Basic Example](Basic-Example) - Complete working example
+Simple annotation-based command system for Minecraft 1.18.2 plugins.
 
-### Core Concepts
-- [Commands](Commands) - Understanding @Command annotation
-- [Subcommands](Subcommands) - Creating subcommands
-- [Arguments](Arguments) - Working with command arguments
-- [Permissions](Permissions) - Permission handling
+## Installation
 
-### Tab Completion
-- [Built-in Suppliers](Built-in-Suppliers) - Available tab suppliers
-- [Custom Suppliers](Custom-Suppliers) - Create your own
-- [Contextual Suppliers](Contextual-Suppliers) - Dynamic suggestions
+```kotlin
+repositories {
+    maven("https://jitpack.io")
+}
 
-### Argument Parsing
-- [Built-in Parsers](Built-in-Parsers) - Available type parsers
-- [Custom Parsers](Custom-Parsers) - Parse custom types
-- [Type Conversion](Type-Conversion) - Advanced parsing
+dependencies {
+    implementation("com.github.R3pentless:commandframework:1.0.0")
+}
 
-### Advanced Features
-- [Cooldowns](Cooldowns) - Command cooldowns
-- [Optional Arguments](Optional-Arguments) - Default values
-- [Range Validation](Range-Validation) - Min/max constraints
-- [Enum Support](Enum-Support) - Automatic enum handling
+tasks.shadowJar {
+    relocate("pl.inh.commandframework", "yourpackage.libs.commandframework")
+}
+```
 
-### Examples
-- [Economy Plugin](Example-Economy) - Complete economy system
-- [Warp System](Example-Warps) - Teleportation commands
-- [Admin Commands](Example-Admin) - Administration tools
+## Quick Start
 
-### API Reference
-- [Annotations](API-Annotations) - All annotations
-- [Suppliers](API-Suppliers) - Supplier API
-- [Parsers](API-Parsers) - Parser API
+**1. Initialize in your plugin:**
 
-## 🆘 Support
+```java
+public class MyPlugin extends JavaPlugin {
+    @Override
+    public void onEnable() {
+        CommandFramework framework = new CommandFramework(this);
+        framework.register(new TestCommand());
+    }
+}
+```
 
-- **Issues**: [GitHub Issues](https://github.com/R3pentless/commandframework/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/R3pentless/commandframework/discussions)
+**2. Create a command:**
 
-## 📝 License
+```java
+@Command(name = "test", permission = "plugin.test")
+public class TestCommand {
+    
+    @Default
+    public void execute(Player player) {
+        player.sendMessage("Hello!");
+    }
+    
+    @SubCommand("give")
+    public void give(Player sender,
+                     @Arg("player") Player target,
+                     @Arg("item") Material item,
+                     @Arg("amount") @Range(min=1, max=64) int amount) {
+        
+        target.getInventory().addItem(new ItemStack(item, amount));
+        sender.sendMessage("§aGave " + amount + "x " + item);
+    }
+}
+```
 
-This project is licensed under the MIT License.
+**3. That's it!**
+
+- ✅ No plugin.yml needed
+- ✅ Auto tab-completion
+- ✅ Type-safe arguments
+- ✅ Built-in validation
+
+## Features
+
+| Feature | Example |
+|---------|---------|
+| **Subcommands** | `@SubCommand("help")` |
+| **Permissions** | `@Permission("plugin.admin")` |
+| **Cooldowns** | `@Cooldown(seconds = 5)` |
+| **Optional args** | `@Arg("player") @Optional Player target` |
+| **Range validation** | `@Range(min = 1, max = 100)` |
+| **Aliases** | `aliases = {"eco", "money"}` |
+
+## Annotations Reference
+
+### @Command (class)
+```java
+@Command(
+    name = "economy",              // required
+    permission = "plugin.economy", // optional
+    description = "Economy system", // optional
+    aliases = {"eco", "money"}     // optional
+)
+```
+
+### @SubCommand (method)
+```java
+@SubCommand("pay")  // Creates /economy pay
+```
+
+### @Default (method)
+```java
+@Default  // Executes when no subcommand
+```
+
+### @Arg (parameter)
+```java
+@Arg("player") Player target  // Required argument
+```
+
+### @Optional (parameter)
+```java
+@Arg("amount") @Optional("10") int amount  // Default value
+```
+
+### @Range (parameter)
+```java
+@Arg("amount") @Range(min = 1, max = 64) int amount
+```
+
+### @Tab (parameter)
+```java
+@Arg("kit") @Tab("available-kits") String kit  // Custom tab supplier
+```
+
+### @Permission (method)
+```java
+@Permission("plugin.admin")  // Extra permission for subcommand
+```
+
+### @Cooldown (method)
+```java
+@Cooldown(seconds = 5, message = "&cWait {time}s!")
+```
+
+## Auto Tab-Completion
+
+Arguments automatically get tab-completion based on name or type:
+
+| Argument | Shows |
+|----------|-------|
+| `@Arg("player") Player` | Online players |
+| `@Arg("world") World` | World names |
+| `@Arg("item") Material` | Material names |
+| `@Arg("amount") int` | Numbers: 1, 5, 10, 64 |
+| `@Arg("mode") GameMode` | creative, survival, etc. |
+| `@Arg("enabled") boolean` | true, false |
+| Any enum | Enum values |
+
+## Custom Tab Suppliers
+
+```java
+framework.getSupplierRegistry().register("kits", context -> 
+    kitManager.getAllKits().stream()
+        .map(Kit::getName)
+        .toList()
+);
+
+// Use in command:
+@Arg("kit") @Tab("kits") String kitName
+```
+
+## Custom Parsers
+
+```java
+framework.getParserRegistry().register(CustomType.class, (sender, input) -> {
+    // Parse input and return CustomType
+    return new CustomType(input);
+});
+```
+
+## [Examples](https://claude.ai/chat/Examples)
+
+See [Examples](Examples) page for complete working examples.
+
+## Support
+
+- **Issues**: [[GitHub Issues](https://github.com/R3pentless/commandframework/issues)](https://github.com/R3pentless/commandframework/issues)
+- **Source**: [[GitHub](https://github.com/R3pentless/commandframework)](https://github.com/R3pentless/commandframework)
