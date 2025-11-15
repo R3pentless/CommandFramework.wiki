@@ -1,8 +1,5 @@
 # CommandFramework  
-(https://github.com/R3pentless/CommandFramework/actions)  
-[![Release](https://img.shields.io/github/v/release/R3pentless/CommandFramework)](https://github.com/R3pentless/CommandFramework/releases)  
-[![License](https://img.shields.io/github/license/R3pentless/CommandFramework)](LICENSE)  
-[![Issues](https://img.shields.io/github/issues/R3pentless/CommandFramework)](https://github.com/R3pentless/CommandFramework/issues)  
+[![Release](https://img.shields.io/github/v/release/R3pentless/CommandFramework)](https://github.com/R3pentless/CommandFramework/releases)   
 
 **Simple annotation-based command system for Minecraft 1.18.2 plugins.**
 
